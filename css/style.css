@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* 🌫️ BACKGROUND */
+body{
+    background: linear-gradient(180deg,#111111,#1e1e1e);
+    color:#f2f2f2;
+    font-family:'Crimson Text', serif;
+    line-height:1.8;
+    overflow-x:hidden;
+
+    /* smooth page fade */
+    opacity:0;
+    animation:fadePage 1.2s ease forwards;
+}
+
+/* ✨ PAGE FADE */
+@keyframes fadePage{
+    to{
+        opacity:1;
+    }
+}
+
+/* 🌟 SOFT GLOW OVERLAY */
+body::after{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04), transparent 60%),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.03), transparent 60%);
+
+    pointer-events:none;
+    z-index:-2;
+}
+
+/* 🧭 NAVIGATION */
+nav{
+    text-align:center;
+    padding:25px;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    list-style:none;
+}
+
+/* NAV LINKS */
+nav a{
+    text-decoration:none;
+    color:#aaaaaa;
+    font-size:0.95rem;
+    position:relative;
+    transition:0.3s;
+}
+
+/* HOVER COLOR */
+nav a:hover{
+    color:#ffffff;
+}
+
+/* ✨ UNDERLINE EFFECT */
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0%;
+    height:1px;
+    background:#ffffff;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* ✅ ACTIVE PAGE */
+nav a.active{
+    color:#ffffff;
+    border-bottom:1px solid #ffffff;
+}
+
+/* 📄 CONTENT */
+.container{
+    max-width:800px;
+    margin:110px auto;
+    padding:20px;
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(30px);
+    animation:textAppear 1.2s ease forwards;
+}
+
+/* ✨ TEXT APPEAR */
+@keyframes textAppear{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* 📝 TITLE */
+h1{
+    font-size:2.6rem;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+/* ✨ PARAGRAPH TEXT */
+p{
+    font-style:italic;
+    margin-bottom:25px;
+    color:#dddddd;
+    font-size:1.05rem;
+}
+
+/* 💜 LINK FADE SMOOTH */
+a{
+    transition:opacity 0.3s ease;
+}
+#bg-canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-10;
+    pointer-events:none;
+}
+
